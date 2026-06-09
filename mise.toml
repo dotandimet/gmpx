@@ -1,0 +1,15 @@
+[tools]
+python = "3.13"  # Adjust to your required Python version
+uv = "latest"    # Ensures uv is always available globally or locally
+
+[settings]
+# Tells mise to automatically activate the .venv folder created by uv
+python.uv_venv_auto = "create|source" 
+
+[tasks.test]
+description = "Run test suite"
+run = "uv run pytest"
+
+[tasks.lint]
+description = "Lint code with Ruff"
+run = "uv run ruff check ."
