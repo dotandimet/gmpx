@@ -13,3 +13,7 @@ run = "uv run pytest"
 [tasks.lint]
 description = "Lint code with Ruff"
 run = "uv run ruff check ."
+
+[tasks.install-tool]
+description = "Rebuild and reinstall gmpx as a uv tool"
+run = "uv tool install . --reinstall"

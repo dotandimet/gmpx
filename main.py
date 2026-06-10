@@ -4,10 +4,12 @@ import base64
 from email import message_from_bytes
 import os
 import stat
+from importlib import resources
 from pathlib import Path
 
 import typer
 from google.auth.transport.requests import Request
+import gmpx_skill
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
@@ -15,7 +17,7 @@ from rich.console import Console
 from rich.table import Table
 
 SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
-CONFIG_DIR = Path("config")
+CONFIG_DIR = Path.home() / ".config" / "gmpx"
 TOKEN_FILE = CONFIG_DIR / "token.json"
 DEFAULT_CREDENTIALS_FILE = CONFIG_DIR / "credentials.json"
 
@@ -76,7 +78,7 @@ def get_credentials(
             "Provide a credentials file using one of:\n"
             "  --credentials-file /path/to/credentials.json\n"
             "  GMAIL_CREDENTIALS_FILE=/path/to/credentials.json\n"
-            "  config/credentials.json (default location)\n\n"
+            f"  {DEFAULT_CREDENTIALS_FILE} (default location)\n\n"
             "Download the OAuth client credentials JSON from Google Cloud Console and store it with permissions 0600."
         )
 
@@ -97,6 +99,17 @@ def gmail_service():
     return build("gmail", "v1", credentials=get_credentials())
 
 
+def install_skill(destination: Path) -> Path:
+    skill_dir = destination / ".agent-skills" / "gmpx"
+    skill_dir.mkdir(parents=True, exist_ok=True)
+    target = skill_dir / "SKILL.md"
+
+    content = resources.files(gmpx_skill).joinpath("SKILL.md").read_text()
+    target.write_text(content)
+
+    return target
+
+
 @app.command(name="auth")
 def auth_mail(
     credentials_file: str | None = typer.Option(None, "--credentials-file"),
@@ -111,7 +124,12 @@ def auth_mail(
 def list_mail(limit: int = 10, page_token: str | None = None) -> None:
     """List recent messages."""
     service = gmail_service()
-    result = service.users().messages().list(userId="me", maxResults=limit, pageToken=page_token).execute()
+    result = (
+        service.users()
+        .messages()
+        .list(userId="me", maxResults=limit, pageToken=page_token)
+        .execute()
+    )
 
     table = Table(title="Recent Gmail Messages")
     table.add_column("ID")
@@ -175,6 +193,15 @@ def search_mail(query: str, limit: int = 10, page_token: str | None = None) -> N
     next_page_token = result.get("nextPageToken")
     if next_page_token:
         console.print(f"\nNext page token: {next_page_token}")
+
+
+@app.command(name="skill")
+def skill_mail(
+    project_dir: Path = typer.Argument(Path(".")),
+) -> None:
+    """Install the gmpx Agent Skill into a project."""
+    target = install_skill(project_dir.resolve())
+    console.print(f"[green]Installed skill:[/green] {target}")
 
 
 @app.command(name="read")
