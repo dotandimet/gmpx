@@ -100,7 +100,7 @@ def gmail_service():
 
 
 def install_skill(destination: Path) -> Path:
-    skill_dir = destination / ".agent-skills" / "gmpx"
+    skill_dir = destination / ".agents/skills" / "gmpx"
     skill_dir.mkdir(parents=True, exist_ok=True)
     target = skill_dir / "SKILL.md"
 
