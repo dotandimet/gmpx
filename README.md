@@ -29,10 +29,13 @@ uv sync
 2. Enable the Gmail API.
 3. Create an OAuth Client ID for a Desktop Application.
 4. Download the OAuth credentials JSON.
-5. Place the file at:
+5. Place the file at `~/.config/gmpx/credentials.json` and restrict permissions
+   (the tool requires the directory to be `0700` and the file to be `0600`):
 
-```text
-~/.config/gmpx/credentials.json
+```bash
+mkdir -p ~/.config/gmpx && chmod 700 ~/.config/gmpx
+mv ~/Downloads/client_secret_*.json ~/.config/gmpx/credentials.json
+chmod 600 ~/.config/gmpx/credentials.json
 ```
 
 Or provide it explicitly:
