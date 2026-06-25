@@ -2,12 +2,29 @@
 
 A command-line tool for reading Gmail using the Gmail API.
 
+## Preface
+
+Lots of people working with coding agents think "I know, let's get this thing
+to read my email, then it can solve all my problems". Then they look for a tool
+and decide to write their own, which I think is what Google's AI mode really pushed
+me towards. Using a [coding agent](https://pi.dev/), that's pretty easy
+and sort of fun!
+(Here's a [blog post about it by some dude](https://raf.dev/blog/gmail-cli/))
+A week after making this, I discovered
+[pi-skills](https://github.com/badlogic/pi-skills), by the creator of
+[pi](https://pi.dev/), which references _his_ version of a [gmail
+CLI](https://www.npmjs.com/package/@mariozechner/gmcli), as well as one for
+[Google Calendar](https://www.npmjs.com/package/@mariozechner/gccli) and for
+[Google Drive](https://www.npmjs.com/package/@mariozechner/gdcli). Since they
+have 10x-100x more users than this, I'd use those.
+
 ## Requirements
 
+- A [Google Cloud](https://console.cloud.google.com/) project with the Gmail
+  API enabled
+- [mise](https://mise.jdx.dev/) (will install uv and Python)
+- [uv](https://docs.astral.sh/uv/) (can install Python)
 - Python 3.13+
-- mise
-- uv
-- A Google Cloud project with the Gmail API enabled
 
 ## Development Setup
 
@@ -49,6 +66,9 @@ Or via environment variable:
 ```bash
 export GMAIL_CREDENTIALS_FILE=/path/to/credentials.json
 ```
+
+(If you provide the credentials file via `--credentials-file` or the
+`GMAIL_CREDENTIALS_FILE` environment variable, it will **not** be saved)
 
 ## Authentication
 
