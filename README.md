@@ -150,6 +150,32 @@ gmpx read MESSAGE_ID
 
 Displays the message subject, sender, and plain-text body.
 
+### Install Agent Skill
+
+```bash
+gmpx skill
+```
+
+Install the gmpx Agent Skill into a project at its default location.
+
+```bash
+gmpx skill /path/to/project
+```
+
+Options:
+
+```bash
+gmpx skill                           # install in current directory
+gmpx skill /path/to/project          # install in a specific project
+gmpx skill ~/Documents/code/my-app   # install with an absolute path
+```
+
+Installs the gmpx Agent Skill (SKILL.md) into `<project-dir>/.agents/skills/gmpx/`.
+This skill teaches AI coding agents how to use gmpx commands (`list`, `search`,
+`read`, `auth`) with full documentation of Gmail search syntax, pagination,
+and workflow patterns. After installation, agents working in the project will
+know how to read and search Gmail on your behalf.
+
 ## Testing
 
 Run tests:
