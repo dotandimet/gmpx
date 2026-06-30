@@ -17,6 +17,9 @@ CLI](https://www.npmjs.com/package/@mariozechner/gmcli), as well as one for
 [Google Calendar](https://www.npmjs.com/package/@mariozechner/gccli) and for
 [Google Drive](https://www.npmjs.com/package/@mariozechner/gdcli). Since they
 have 10x-100x more users than this, I'd use those.
+Google AI mode alsa pointed me to [gogcli](https://gogcli.sh/) from the Openclaw
+project which looks very extensive and [Google Workspace CLI](https://github.com/googleworkspace/cli)
+which comes from Google itself.
 
 ## Requirements
 
